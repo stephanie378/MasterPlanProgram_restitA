@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restitution Phase A — Antoine · Richissime</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #F0E8E2; font-family: 'Montserrat', sans-serif; padding: 2.5rem 2rem; color: #1C1C1C; }
+.page { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+
+/* HEADER */
+.page-header { background: #1C1C1C; border-radius: 14px 14px 0 0; padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.ph-logo { font-size: 13px; font-weight: 800; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
+.ph-meta { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+.ph-name { font-size: 12px; font-weight: 600; color: rgba(196,112,79,0.9); }
+
+/* SECTIONS */
+.section { background: #FDF9F7; padding: 2rem 2rem 1.75rem; border-left: 1px solid #EFE0D8; border-right: 1px solid #EFE0D8; }
+.section + .section { border-top: 1px solid #EFE0D8; }
+.section:last-child { border-radius: 0 0 14px 14px; border-bottom: 1px solid #EFE0D8; }
+.section-meta { font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #C4A090; margin-bottom: 1rem; }
+
+/* ══════════════════════════════
+   S1 — OBJECTIFS
+══════════════════════════════ */
+.hero { background: #C4704F; border-radius: 12px; padding: 1.4rem 1.6rem; display: flex; align-items: flex-start; gap: 1.1rem; margin-bottom: 1.25rem; position: relative; overflow: hidden; }
+.hero-ghost { position: absolute; right: -8px; bottom: -30px; font-size: 160px; font-weight: 800; color: rgba(255,255,255,0.06); line-height: 1; pointer-events: none; }
+.hero-icon { width: 48px; height: 48px; background: rgba(255,255,255,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hero-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 0.35rem; }
+.hero-title { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 0.4rem; }
+.hero-sub { font-size: 12px; color: rgba(255,255,255,0.72); line-height: 1.6; }
+.hero-pill { display: inline-block; margin-top: 0.65rem; background: rgba(255,255,255,0.18); border-radius: 20px; padding: 3px 12px; font-size: 10px; color: rgba(255,255,255,0.9); font-weight: 600; }
+
+.prio-divider { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+.prio-divider-dot { width: 6px; height: 6px; background: #C4704F; border-radius: 50%; flex-shrink: 0; }
+.prio-divider-line { flex: 1; height: 1px; background: #EFE0D8; }
+.prio-divider-label { font-size: 9px; font-weight: 700; color: #C4A090; letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap; }
+
+.prio-list { display: flex; flex-direction: column; }
+.prio-row { display: flex; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid #F5EDE8; }
+.prio-row:last-child { border-bottom: none; padding-bottom: 0; }
+.prio-ghost { font-size: 60px; font-weight: 800; line-height: 1; width: 62px; flex-shrink: 0; text-align: center; letter-spacing: -2px; color: #F0DDD6; }
+.prio-icon { width: 34px; height: 34px; background: #F5EDE8; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 14px; }
+.prio-body { flex: 1; }
+.prio-title { font-size: 14px; font-weight: 700; color: #1C1C1C; margin-bottom: 2px; }
+.prio-sub { font-size: 11px; color: #9A8A85; line-height: 1.5; }
+.prio-right { text-align: right; flex-shrink: 0; padding-left: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.prio-horizon { display: inline-block; font-size: 10px; font-weight: 600; color: #C4704F; background: #F5EDE8; border-radius: 20px; padding: 3px 10px; white-space: nowrap; }
+.prio-amount { font-size: 10px; color: #B0A0A0; }
+
+/* ══════════════════════════════
+   S2 — POINT DE DÉPART
+   NOUVEAU : scores intégrés aux axes
+══════════════════════════════ */
+.s2-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.s2-stat { background: #fff; border: 1px solid #EFE0D8; border-radius: 10px; padding: 0.9rem 1.1rem; }
+.s2-stat-num { font-size: 36px; font-weight: 800; color: #C4704F; line-height: 1; letter-spacing: -1px; }
+.s2-stat-label { font-size: 11px; color: #7A6A65; margin-top: 4px; line-height: 1.4; }
+.s2-intro { background: #F5EDE8; border-radius: 10px; padding: 0.9rem 1.1rem; font-size: 12px; color: #5A4A45; line-height: 1.65; margin-bottom: 1.25rem; }
+.s2-intro strong { color: #C4704F; font-weight: 700; }
+
+/* SCORES — nouveau layout :
+   gauche = labels + barres partant vers le centre
+   droite = même style que les axes bipolaires, barres + labels */
+.scores-outer { background: #fff; border: 1px solid #EFE0D8; border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.scores-header { display: grid; grid-template-columns: 1fr 1fr; background: #F5EDE8; }
+.sh { padding: 0.55rem 1.1rem; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.sh.left { color: #8A7A75; border-right: 1px solid #EFE0D8; }
+.sh.right { color: #C4704F; text-align: right; }
+.scores-body { display: grid; grid-template-columns: 1fr 1fr; }
+.scores-col { padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 11px; }
+.scores-col.left { border-right: 1px solid #F5EDE8; }
+
+/* Chaque ligne de score reprend exactement le style 16P */
+.sc-row { display: flex; align-items: center; gap: 8px; }
+.sc-row.flip { flex-direction: row-reverse; }
+.sc-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sc-label { font-size: 11px; color: #3A2A25; white-space: nowrap; }
+.sc-row.flip .sc-label { text-align: right; }
+/* Mini-barre style axes */
+.sc-bar-wrap { flex: 1; position: relative; }
+.sc-pct-zone { height: 14px; position: relative; }
+.sc-pct { position: absolute; bottom: 0; font-size: 9px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; }
+.sc-track { height: 7px; border-radius: 4px; position: relative; }
+.sc-fill { height: 100%; border-radius: 4px; position: absolute; left: 0; top: 0; }
+.sc-dot-bar { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 14px; height: 14px; background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.12); border: 1.5px solid #E0D0C8; z-index: 2; }
+
+/* DOMAINES */
+.domaines-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #C4A090; margin-bottom: 0.75rem; }
+.domaines { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1.25rem; }
+.dom-card { border-radius: 10px; overflow: hidden; border: 1px solid #C4704F; }
+.dom-head { background: #C4704F; padding: 0.65rem 0.9rem; display: flex; align-items: center; gap: 8px; }
+.dom-head-icon { width: 26px; height: 26px; background: rgba(255,255,255,0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dom-head-title { font-size: 11px; font-weight: 700; color: #fff; flex: 1; line-height: 1.2; }
+.dom-head-score { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.65); flex-shrink: 0; }
+.dom-body { background: #fff; padding: 0.7rem 0.9rem; }
+.dom-verbatim { font-size: 11px; color: #7A6A65; line-height: 1.55; font-style: italic; }
+
+/* MOTEUR */
+.moteur { background: #1C1C1C; border-radius: 12px; padding: 1.25rem 1.4rem; position: relative; overflow: hidden; }
+.moteur-ghost { position: absolute; right: -10px; bottom: -30px; font-size: 120px; font-weight: 800; color: rgba(196,112,79,0.05); line-height: 1; pointer-events: none; }
+.moteur-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(196,112,79,0.65); margin-bottom: 0.85rem; }
+.moteur-quote { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.6; border-left: 3px solid #C4704F; padding-left: 0.9rem; margin-bottom: 0.9rem; }
+.moteur-bullets { display: flex; flex-direction: column; gap: 6px; }
+.moteur-bullet-row { display: flex; gap: 9px; align-items: flex-start; }
+.moteur-dot { width: 5px; height: 5px; background: #C4704F; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.moteur-text { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+/* ══════════════════════════════
+   S3 — MANIÈRE DE DÉCIDER
+══════════════════════════════ */
+.archetype { background: #fff; border: 1px solid #EFE0D8; border-radius: 12px; padding: 1.1rem 1.4rem; display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
+.arch-icon { width: 50px; height: 50px; background: #F5EDE8; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.arch-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; color: #C4A090; text-transform: uppercase; margin-bottom: 3px; }
+.arch-name { font-size: 17px; font-weight: 700; color: #1C1C1C; margin-bottom: 3px; }
+.arch-desc { font-size: 12px; color: #7A6A65; line-height: 1.6; }
+
+/* AXES 16P */
+.axes-wrap { background: #fff; border: 1px solid #EFE0D8; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.axes-title { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #C4A090; margin-bottom: 1.25rem; }
+.axis-item { padding: 0.6rem 0 1rem; border-bottom: 1px solid #FAF5F2; }
+.axis-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+.axis-labels { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.lbl { font-size: 13px; }
+.lbl.win { font-weight: 700; color: #1C1C1C; }
+.lbl.lose { font-weight: 400; color: #BCACAA; }
+.bar-wrap { position: relative; }
+.bar-pct-zone { position: relative; height: 18px; margin-bottom: 3px; }
+.bar-pct { position: absolute; transform: translateX(-50%); bottom: 0; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.bar-track { height: 10px; border-radius: 5px; position: relative; overflow: visible; }
+.bar-fill { height: 100%; border-radius: 5px; position: absolute; left: 0; top: 0; }
+.bar-dot { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 20px; height: 20px; background: #fff; border-radius: 50%; box-shadow: 0 1px 5px rgba(0,0,0,0.12); z-index: 2; border: 1.5px solid #E0D0C8; }
+.axes-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid #F5EDE8; display: flex; align-items: flex-start; gap: 8px; }
+.axes-note-dot { width: 7px; height: 7px; border-radius: 50%; background: #C4704F; flex-shrink: 0; margin-top: 3px; }
+.axes-note-text { font-size: 10px; color: #9A8A85; line-height: 1.6; }
+.axes-note-text strong { color: #C4704F; }
+
+/* ══════════════════════════════
+   GFR — NOUVEAU LAYOUT : TRIANGLE
+   Guide en haut centré (dominant)
+   Freine + Repère en bas côte à côte
+══════════════════════════════ */
+.gfr-wrap { background: #fff; border: 1px solid #EFE0D8; border-radius: 12px; overflow: hidden; }
+.gfr-top { padding: 1.4rem 2rem 1.2rem; border-bottom: 1px solid #F5EDE8; display: flex; flex-direction: column; align-items: center; text-align: center; background: #FDFAF8; }
+.gfr-top-icon { width: 58px; height: 58px; background: #F5EDE8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+.gfr-top-label { font-size: 9px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #C4704F; margin-bottom: 0.3rem; }
+.gfr-top-title { font-size: 16px; font-weight: 700; color: #1C1C1C; margin-bottom: 0.4rem; }
+.gfr-top-text { font-size: 12px; color: #7A6A65; line-height: 1.65; max-width: 420px; }
+.gfr-top-bar { width: 40px; height: 3px; background: #C4704F; border-radius: 2px; margin: 0.85rem auto 0; }
+
+.gfr-bottom { display: grid; grid-template-columns: 1fr 1fr; }
+.gfr-sub { padding: 1.1rem 1.4rem; text-align: center; }
+.gfr-sub:first-child { border-right: 1px solid #F5EDE8; }
+.gfr-sub-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.7rem; }
+.gfr-sub-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.3rem; }
+.gfr-sub-title { font-size: 13px; font-weight: 700; color: #1C1C1C; margin-bottom: 0.35rem; }
+.gfr-sub-text { font-size: 11px; color: #7A6A65; line-height: 1.6; }
+.gfr-sub-bar { width: 28px; height: 3px; border-radius: 2px; margin: 0.7rem auto 0; }
+
+/* ══════════════════════════════
+   S4 — TENSIONS
+   NOUVEAU : spectre de tension
+   Pas de VS face-à-face —
+   une barre de tension avec deux pôles
+   et le marqueur "Où vous êtes vs où vous voulez aller"
+══════════════════════════════ */
+.quote-bloc { background: #1C1C1C; border-radius: 12px; padding: 1.4rem 1.75rem; position: relative; overflow: hidden; margin-bottom: 1rem; }
+.quote-ghost { position: absolute; right: -10px; bottom: -40px; font-size: 180px; font-weight: 800; color: rgba(196,112,79,0.05); line-height: 1; font-style: italic; pointer-events: none; }
+.quote-intro { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(196,112,79,0.6); margin-bottom: 0.75rem; }
+.quote-text { font-size: 17px; font-weight: 700; color: #fff; font-style: italic; line-height: 1.4; border-left: 3px solid #C4704F; padding-left: 1rem; margin-bottom: 0.7rem; }
+.quote-sub { font-size: 12px; color: rgba(255,255,255,0.38); line-height: 1.65; padding-left: calc(1rem + 3px); }
+
+.tensions-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #C4A090; margin-bottom: 0.75rem; }
+.tensions-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* CARTE TENSION — Nouveau design :
+   - Titre de la tension en haut
+   - Spectre horizontal : pôle A (foncé) → pôle B (atténué)
+   - Point rouge = position actuelle
+   - Flèche = direction souhaitée
+   - Conclusion en bas */
+.tc { background: #fff; border: 1px solid #EFE0D8; border-radius: 12px; overflow: hidden; }
+.tc-top { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1.25rem; background: #F5EDE8; }
+.tc-num { font-size: 9px; font-weight: 700; color: #C4A090; letter-spacing: 1.5px; }
+.tc-badge { font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; }
+.tc-badge.fort { background: rgba(196,112,79,0.13); color: #C4704F; border: 1px solid rgba(196,112,79,0.28); }
+.tc-badge.modfrt { background: rgba(196,112,79,0.06); color: #C4A090; border: 1px solid rgba(196,112,79,0.18); }
+
+.tc-body { padding: 1rem 1.25rem 0.75rem; }
+
+/* Les deux pôles sur une ligne */
+.tc-poles { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.7rem; gap: 12px; }
+.tc-pole-a { flex: 1; }
+.tc-pole-b { flex: 1; text-align: right; opacity: 0.45; }
+.tc-pole-tag { font-size: 8px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 2px; }
+.tc-pole-a .tc-pole-tag { color: #C4704F; }
+.tc-pole-b .tc-pole-tag { color: #9A8A85; }
+.tc-pole-name { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.tc-pole-a .tc-pole-name { color: #1C1C1C; }
+.tc-pole-b .tc-pole-name { color: #6A6A6A; }
+
+/* Spectre de tension */
+.tc-spectrum { position: relative; margin-bottom: 0.8rem; }
+.tc-track { height: 6px; background: #F5EDE8; border-radius: 3px; position: relative; margin: 0.5rem 0; }
+/* Gradient fill : terra à gauche (position actuelle) vers pâle à droite (aspiration) */
+.tc-track-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; }
+/* Point actuel */
+.tc-current { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 18px; height: 18px; background: #C4704F; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(196,112,79,0.35); z-index: 3; }
+.tc-current-label { position: absolute; top: -22px; transform: translateX(-50%); font-size: 8px; font-weight: 700; color: #C4704F; white-space: nowrap; background: #fff; padding: 1px 5px; border-radius: 3px; border: 1px solid #F0DDD5; }
+/* Flèche de direction souhaitée */
+.tc-arrow-wrap { position: absolute; top: 50%; transform: translateY(-50%); height: 2px; display: flex; align-items: center; }
+.tc-arrow-line { height: 1.5px; background: linear-gradient(to right, rgba(196,112,79,0.3), rgba(196,112,79,0.05)); }
+.tc-arrowhead { width: 0; height: 0; border-left: 5px solid rgba(196,112,79,0.3); border-top: 3px solid transparent; border-bottom: 3px solid transparent; flex-shrink: 0; }
+
+/* Labels bas du spectre */
+.tc-spectrum-labels { display: flex; justify-content: space-between; }
+.tc-sp-label { font-size: 9px; color: #B0A0A0; }
+
+/* Conclusion */
+.tc-conclusion { font-size: 11px; color: #7A6A65; line-height: 1.6; padding: 0.65rem 0.9rem; background: #FDFAF8; border-radius: 8px; border: 1px solid #F0E8E2; }
+.tc-conclusion strong { color: #1C1C1C; font-weight: 600; }
+
+/* FOOTER */
+.page-footer { text-align: center; font-size: 9px; color: #C4A090; letter-spacing: 1px; margin-top: 1.5rem; }
+
+/* ══════════════════════════════
+   S4 — CONTRADICTIONS
+══════════════════════════════ */
+.contradictions-list { display: flex; flex-direction: column; gap: 10px; margin-top: 0.75rem; }
+.cc { border-radius: 12px; overflow: hidden; border: 1px solid #EFE0D8; }
+.cc-header { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; }
+.cc-num { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.cc-level-wrap { display: flex; align-items: center; gap: 6px; }
+.cc-level-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.cc-dots { display: flex; gap: 3px; }
+.cc-dot { width: 8px; height: 8px; border-radius: 50%; }
+.cc-arena { display: grid; grid-template-columns: 1fr 88px 1fr; align-items: stretch; min-height: 118px; }
+.cc-left { padding: 1.1rem 1rem 1.1rem 1.25rem; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.cc-left-tag { font-size: 8px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.cc-left-name { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.cc-right { padding: 1.1rem 1.25rem 1.1rem 1rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; gap: 5px; }
+.cc-right-tag { font-size: 8px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.cc-right-name { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.cc-impact { display: flex; align-items: center; justify-content: center; position: relative; }
+.cc-footer { padding: 0.75rem 1.25rem; font-size: 11px; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.12); }
+.cc-footer strong { font-weight: 700; }
+
+/* FORTE */
+.cc.forte .cc-header { background: #1C1C1C; }
+.cc.forte .cc-num { color: rgba(255,255,255,0.4); }
+.cc.forte .cc-level-label { color: #C4704F; }
+.cc.forte .cc-dot.on { background: #C4704F; }
+.cc.forte .cc-dot.off { background: rgba(196,112,79,0.2); }
+.cc.forte .cc-left { background: #1C1C1C; }
+.cc.forte .cc-left-tag { color: rgba(255,255,255,0.35); }
+.cc.forte .cc-left-name { color: #fff; }
+.cc.forte .cc-right { background: #8B3A1A; }
+.cc.forte .cc-right-tag { color: rgba(255,255,255,0.45); }
+.cc.forte .cc-right-name { color: #fff; }
+.cc.forte .cc-impact { background: linear-gradient(to right, #1C1C1C 50%, #8B3A1A 50%); }
+.cc.forte .cc-footer { background: #2A2420; color: rgba(255,255,255,0.5); border-top-color: rgba(255,255,255,0.07); }
+.cc.forte .cc-footer strong { color: #fff; }
+
+/* MODÉRÉE */
+.cc.moderee .cc-header { background: #3D3532; }
+.cc.moderee .cc-num { color: rgba(255,255,255,0.35); }
+.cc.moderee .cc-level-label { color: #D4906F; }
+.cc.moderee .cc-dot.on { background: #D4906F; }
+.cc.moderee .cc-dot.off { background: rgba(212,144,111,0.2); }
+.cc.moderee .cc-left { background: #3D3532; }
+.cc.moderee .cc-left-tag { color: rgba(255,255,255,0.35); }
+.cc.moderee .cc-left-name { color: #fff; }
+.cc.moderee .cc-right { background: #C4704F; }
+.cc.moderee .cc-right-tag { color: rgba(255,255,255,0.5); }
+.cc.moderee .cc-right-name { color: #fff; }
+.cc.moderee .cc-impact { background: linear-gradient(to right, #3D3532 50%, #C4704F 50%); }
+.cc.moderee .cc-footer { background: #4A3F3A; color: rgba(255,255,255,0.5); border-top-color: rgba(255,255,255,0.07); }
+.cc.moderee .cc-footer strong { color: #fff; }
+
+/* FAIBLE */
+.cc.faible .cc-header { background: #F5EDE8; }
+.cc.faible .cc-num { color: #C4A090; }
+.cc.faible .cc-level-label { color: #9A8A85; }
+.cc.faible .cc-dot.on { background: #C4A090; }
+.cc.faible .cc-dot.off { background: #EFE0D8; }
+.cc.faible .cc-left { background: #8A7A75; }
+.cc.faible .cc-left-tag { color: rgba(255,255,255,0.5); }
+.cc.faible .cc-left-name { color: #fff; }
+.cc.faible .cc-right { background: #E8C0A8; }
+.cc.faible .cc-right-tag { color: rgba(255,255,255,0.6); }
+.cc.faible .cc-right-name { color: #fff; }
+.cc.faible .cc-impact { background: linear-gradient(to right, #8A7A75 50%, #E8C0A8 50%); }
+.cc.faible .cc-footer { background: #F5F0EE; color: #7A6A65; border-top-color: #EFE0D8; }
+.cc.faible .cc-footer strong { color: #1C1C1C; }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="ph-logo">Richissime</div>
+    <div class="ph-meta">MasterPlan Program · Restitution Phase A</div>
+    <div class="ph-name">Antoine</div>
+  </div>
+
+  <!-- ══ S1 ══ -->
+  <div class="section">
+    <div class="section-meta">1 · Votre vision et vos objectifs prioritaires</div>
+    <div class="hero">
+      <div class="hero-ghost">1</div>
+      <div class="hero-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.6" stroke-opacity="0.9"/>
+          <circle cx="12" cy="12" r="2" fill="white"/>
+          <line x1="12" y1="3" x2="12" y2="7" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.7"/>
+          <line x1="12" y1="17" x2="12" y2="21" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.7"/>
+          <line x1="3" y1="12" x2="7" y2="12" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.7"/>
+          <line x1="17" y1="12" x2="21" y2="12" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.7"/>
+          <polygon points="12,7 13.8,12 12,10.5 10.2,12" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="hero-label">Priorité 1 · Projet central</div>
+        <div class="hero-title">Créer une activité indépendante stable</div>
+        <div class="hero-sub">Tester une offre, signer les premiers clients, puis construire une bascule progressive en 2 à 3 ans.</div>
+        <div class="hero-pill">2 – 3 ans</div>
+      </div>
+    </div>
+    <div class="prio-divider">
+      <div class="prio-divider-dot"></div>
+      <div class="prio-divider-line"></div>
+      <div class="prio-divider-label">4 autres priorités</div>
+      <div class="prio-divider-line"></div>
+      <div class="prio-divider-dot"></div>
+    </div>
+    <div class="prio-list">
+      <div class="prio-row">
+        <div class="prio-ghost">2</div>
+        <div class="prio-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 6.5V12C4 16.4 7.4 20.5 12 21.5C16.6 20.5 20 16.4 20 12V6.5L12 3Z" stroke="#C4704F" stroke-width="1.7" stroke-linejoin="round"/><polyline points="8.5,12 11,14.5 15.5,9.5" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="prio-body"><div class="prio-title">Sécuriser durablement la famille</div><div class="prio-sub">Réserve liquide · prévoyance · budget foyer isolé du risque pro</div></div>
+        <div class="prio-right"><div class="prio-horizon">1 – 3 ans</div><div class="prio-amount">Montant à définir</div></div>
+      </div>
+      <div class="prio-row">
+        <div class="prio-ghost">3</div>
+        <div class="prio-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="#C4704F" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="prio-body"><div class="prio-title">Acheter la maison familiale</div><div class="prio-sub">Yvelines · bureau + extérieur · cohérent avec le timing de la bascule</div></div>
+        <div class="prio-right"><div class="prio-horizon">2 – 4 ans</div><div class="prio-amount">600 – 900 k€</div></div>
+      </div>
+      <div class="prio-row">
+        <div class="prio-ghost">4</div>
+        <div class="prio-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="12" y1="3" x2="12" y2="21" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round"/><line x1="7" y1="21" x2="17" y2="21" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round"/><path d="M6 8L3 14C3 15.66 4.34 17 6 17C7.66 17 9 15.66 9 14L6 8Z" stroke="#C4704F" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 8L15 14C15 15.66 16.34 17 18 17C19.66 17 21 15.66 21 14L18 8Z" stroke="#C4704F" stroke-width="1.4" stroke-linejoin="round"/><line x1="6" y1="8" x2="18" y2="8" stroke="#C4704F" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="prio-body"><div class="prio-title">Stabiliser les revenus</div><div class="prio-sub">Réduire la dépendance au salaire · cumuler plusieurs piliers</div></div>
+        <div class="prio-right"><div class="prio-horizon">1 – 3 ans</div><div class="prio-amount">Temps & énergie</div></div>
+      </div>
+      <div class="prio-row" style="opacity:0.5;">
+        <div class="prio-ghost" style="color:#F5EDEA;">5</div>
+        <div class="prio-icon" style="background:#FAF5F3;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="12" y1="21" x2="12" y2="11" stroke="#D4906F" stroke-width="1.7" stroke-linecap="round"/><path d="M12 11C12 11 7 9 7 5C7 3.34 9.24 2 12 2C14.76 2 17 3.34 17 5C17 9 12 11 12 11Z" stroke="#D4906F" stroke-width="1.5" stroke-linejoin="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#D4906F" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <div class="prio-body"><div class="prio-title" style="color:#6A5A55;">Construire des revenus passifs</div><div class="prio-sub">Investissements structurés · indépendants de votre temps de travail</div></div>
+        <div class="prio-right"><div class="prio-horizon" style="color:#B0907A;background:#FAF0EC;">7 – 15 ans</div><div class="prio-amount">3 000 €/mois à terme</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S2 — POINT DE DÉPART ══ -->
+  <div class="section">
+    <div class="section-meta">2 · Votre point de départ : où vous en êtes aujourd'hui</div>
+    <div class="s2-stats">
+      <div class="s2-stat"><div class="s2-stat-num">39</div><div class="s2-stat-label">ans · Salarié temps plein · Marié · 2 enfants (4 et 7 ans)</div></div>
+      <div class="s2-stat"><div class="s2-stat-num" style="font-size:26px;padding-top:5px;">75–100 k€</div><div class="s2-stat-label">Revenus annuels · Base objectivement solide</div></div>
+    </div>
+    <div class="s2-intro">Votre situation <strong>fonctionne sur le papier</strong>. Pourtant vous vous décrivez dans une phase de <strong>transition</strong> et de <strong>quête de sens</strong> — elle ne correspond plus à ce que vous souhaitez construire.</div>
+
+    <!-- SCORES — style mini-axes, même langage que S3 -->
+    <div class="scores-outer">
+      <div class="scores-header">
+        <div class="sh left">Ce qui tient</div>
+        <div class="sh right">Ce qui doit bouger</div>
+      </div>
+      <div class="scores-body">
+        <!-- GAUCHE -->
+        <div class="scores-col left">
+          <!-- Vie familiale 8/10 -->
+          <div class="sc-row">
+            <div class="sc-dot" style="background:#C4704F;"></div>
+            <div class="sc-label">Vie familiale</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:80%;color:#C4704F;">8/10</div></div>
+              <div class="sc-track" style="background:#F0E0D8;"><div class="sc-fill" style="width:80%;background:#C4704F;"></div><div class="sc-dot-bar" style="left:80%;"></div></div>
+            </div>
+          </div>
+          <!-- Vie amoureuse 7/10 -->
+          <div class="sc-row">
+            <div class="sc-dot" style="background:#D4906F;"></div>
+            <div class="sc-label">Vie amoureuse</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:70%;color:#D4906F;">7/10</div></div>
+              <div class="sc-track" style="background:#F5E8E0;"><div class="sc-fill" style="width:70%;background:#D4906F;"></div><div class="sc-dot-bar" style="left:70%;"></div></div>
+            </div>
+          </div>
+          <!-- Confiance 7/10 -->
+          <div class="sc-row">
+            <div class="sc-dot" style="background:#D4906F;"></div>
+            <div class="sc-label">Confiance en vous</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:70%;color:#D4906F;">7/10</div></div>
+              <div class="sc-track" style="background:#F5E8E0;"><div class="sc-fill" style="width:70%;background:#D4906F;"></div><div class="sc-dot-bar" style="left:70%;"></div></div>
+            </div>
+          </div>
+          <!-- Énergie 6/10 -->
+          <div class="sc-row">
+            <div class="sc-dot" style="background:#E8C0A8;"></div>
+            <div class="sc-label">Énergie / santé</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:60%;color:#B0A0A0;">6/10</div></div>
+              <div class="sc-track" style="background:#F5EDE8;"><div class="sc-fill" style="width:60%;background:#E8C0A8;"></div><div class="sc-dot-bar" style="left:60%;"></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- DROITE — même style, labels à droite -->
+        <div class="scores-col">
+          <!-- Situation financière 6/10 -->
+          <div class="sc-row flip">
+            <div class="sc-dot" style="background:#E8C0A8;"></div>
+            <div class="sc-label">Situation financière</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:60%;color:#B0A0A0;">6/10</div></div>
+              <div class="sc-track" style="background:#F5EDE8;"><div class="sc-fill" style="width:60%;background:#E8C0A8;"></div><div class="sc-dot-bar" style="left:60%;"></div></div>
+            </div>
+          </div>
+          <!-- Lieu de vie 6/10 -->
+          <div class="sc-row flip">
+            <div class="sc-dot" style="background:#E8C0A8;"></div>
+            <div class="sc-label">Lieu de vie</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:60%;color:#B0A0A0;">6/10</div></div>
+              <div class="sc-track" style="background:#F5EDE8;"><div class="sc-fill" style="width:60%;background:#E8C0A8;"></div><div class="sc-dot-bar" style="left:60%;"></div></div>
+            </div>
+          </div>
+          <!-- Travail / carrière 5/10 CRITIQUE -->
+          <div class="sc-row flip">
+            <div class="sc-dot" style="background:#C4704F;opacity:0.7;"></div>
+            <div class="sc-label" style="color:#C4704F;font-weight:700;">Travail / carrière</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:50%;color:#C4704F;font-size:10px;font-weight:800;">5/10</div></div>
+              <div class="sc-track" style="background:#F5EDE8;"><div class="sc-fill" style="width:50%;background:#C4704F;opacity:0.65;"></div><div class="sc-dot-bar" style="left:50%;border-color:#C4704F;"></div></div>
+            </div>
+          </div>
+          <!-- Temps & rythme 4/10 CRITIQUE -->
+          <div class="sc-row flip">
+            <div class="sc-dot" style="background:#C4704F;opacity:0.7;"></div>
+            <div class="sc-label" style="color:#C4704F;font-weight:700;">Temps & rythme de vie</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:40%;color:#C4704F;font-size:10px;font-weight:800;">4/10</div></div>
+              <div class="sc-track" style="background:#F5EDE8;"><div class="sc-fill" style="width:40%;background:#C4704F;opacity:0.65;"></div><div class="sc-dot-bar" style="left:40%;border-color:#C4704F;"></div></div>
+            </div>
+          </div>
+          <!-- Loisirs 4/10 CRITIQUE -->
+          <div class="sc-row flip">
+            <div class="sc-dot" style="background:#C4704F;opacity:0.7;"></div>
+            <div class="sc-label" style="color:#C4704F;font-weight:700;">Loisirs / plaisir</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-pct-zone"><div class="sc-pct" style="left:40%;color:#C4704F;font-size:10px;font-weight:800;">4/10</div></div>
+              <div class="sc-track" style="background:#F5EDE8;"><div class="sc-fill" style="width:40%;background:#C4704F;opacity:0.65;"></div><div class="sc-dot-bar" style="left:40%;border-color:#C4704F;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 DOMAINES -->
+    <div class="domaines-label">Les domaines à faire évoluer en priorité</div>
+    <div class="domaines">
+      <div class="dom-card">
+        <div class="dom-head">
+          <div class="dom-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/><line x1="14" y1="17.5" x2="21" y2="17.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="17.5" y1="14" x2="17.5" y2="21" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="dom-head-title">Travail / carrière</div>
+          <div class="dom-head-score">5/10</div>
+        </div>
+        <div class="dom-body"><div class="dom-verbatim">« Je ne me projette pas durablement dans mon travail actuel »</div></div>
+      </div>
+      <div class="dom-card">
+        <div class="dom-head">
+          <div class="dom-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.5"/><polyline points="12,6 12,12 16,14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="dom-head-title">Temps & rythme de vie</div>
+          <div class="dom-head-score">4/10</div>
+        </div>
+        <div class="dom-body"><div class="dom-verbatim">« Le manque de liberté dans la gestion de mon temps »</div></div>
+      </div>
+      <div class="dom-card">
+        <div class="dom-head">
+          <div class="dom-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><line x1="12" y1="3" x2="12" y2="21" stroke="white" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="21" x2="17" y2="21" stroke="white" stroke-width="1.6" stroke-linecap="round"/><path d="M6 8L3 14C3 15.66 4.34 17 6 17C7.66 17 9 15.66 9 14L6 8Z" stroke="white" stroke-width="1.3" stroke-linejoin="round"/><path d="M18 8L15 14C15 15.66 16.34 17 18 17C19.66 17 21 15.66 21 14L18 8Z" stroke="white" stroke-width="1.3" stroke-linejoin="round"/><line x1="6" y1="8" x2="18" y2="8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div class="dom-head-title">Situation financière</div>
+          <div class="dom-head-score">6/10</div>
+        </div>
+        <div class="dom-body"><div class="dom-verbatim">« Une dépendance à une seule source de revenus »</div></div>
+      </div>
+    </div>
+
+    <!-- MOTEUR -->
+    <div class="moteur">
+      <div class="moteur-ghost">→</div>
+      <div class="moteur-label">Pourquoi agir maintenant</div>
+      <div class="moteur-quote">Votre vrai moteur : retrouver du choix, du sens et de l'autonomie — sans perdre la sécurité qui compte le plus pour vous aujourd'hui.</div>
+      <div class="moteur-bullets">
+        <div class="moteur-bullet-row"><div class="moteur-dot"></div><div class="moteur-text">Vous cherchez à ne pas vous retrouver prisonnier d'une vie professionnelle correcte en apparence, mais de moins en moins choisie.</div></div>
+        <div class="moteur-bullet-row"><div class="moteur-dot"></div><div class="moteur-text">Ce que vous voulez préserver, c'est votre capacité à décider de votre trajectoire sans exposer votre famille à un changement trop brutal.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S3 — MANIÈRE DE DÉCIDER ══ -->
+  <div class="section">
+    <div class="section-meta">3 · Votre manière de décider : ce qui guide vos choix</div>
+
+    <div class="archetype">
+      <div class="arch-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#C4704F" stroke-width="1.7"/><circle cx="14" cy="14" r="2" fill="#C4704F"/><line x1="14" y1="3" x2="14" y2="8" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round"/><line x1="14" y1="20" x2="14" y2="25" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round"/><line x1="3" y1="14" x2="8" y2="14" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round"/><line x1="20" y1="14" x2="25" y2="14" stroke="#C4704F" stroke-width="1.7" stroke-linecap="round"/><polygon points="14,8 15.8,14 14,12 12.2,14" fill="#C4704F"/></svg>
+      </div>
+      <div>
+        <div class="arch-label">Votre profil décisionnaire</div>
+        <div class="arch-name">Le stratège prudent</div>
+        <div class="arch-desc">Approche calculée, accumulation de réserves rassurante. Ce que vous cherchez à travers l'argent n'est pas seulement un niveau de vie — c'est de la marge de manœuvre.</div>
+      </div>
+    </div>
+
+    <div class="axes-wrap">
+      <div class="axes-title">Votre positionnement sur 7 axes</div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl win">Stabilité</span><span class="lbl lose">Progression</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:60%;color:#C4704F;">60%</div></div><div class="bar-track" style="background:#F0E0D8;"><div class="bar-fill" style="width:60%;background:#C4704F;"></div><div class="bar-dot" style="left:60%;"></div></div></div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl win">Sécurité</span><span class="lbl lose">Liberté</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:58%;color:#8B6BAE;">58%</div></div><div class="bar-track" style="background:#EDE5F5;"><div class="bar-fill" style="width:58%;background:#8B6BAE;"></div><div class="bar-dot" style="left:58%;"></div></div></div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl win">Confort</span><span class="lbl lose">Ambition</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:60%;color:#4A9B6A;">60%</div></div><div class="bar-track" style="background:#DDEEE5;"><div class="bar-fill" style="width:60%;background:#4A9B6A;"></div><div class="bar-dot" style="left:60%;"></div></div></div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl win">Prudence</span><span class="lbl lose">Passage à l'action</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:62%;color:#C49A3A;">62%</div></div><div class="bar-track" style="background:#F0E8D5;"><div class="bar-fill" style="width:62%;background:#C49A3A;"></div><div class="bar-dot" style="left:62%;"></div></div></div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl win">Cadre</span><span class="lbl lose">Autonomie</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:60%;color:#4A6FAE;">60%</div></div><div class="bar-track" style="background:#D8E2F0;"><div class="bar-fill" style="width:60%;background:#4A6FAE;"></div><div class="bar-dot" style="left:60%;"></div></div></div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl win">Réassurance</span><span class="lbl lose">Opportunités</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:57%;color:#AE4A6A;">57%</div></div><div class="bar-track" style="background:#F0D8E2;"><div class="bar-fill" style="width:57%;background:#AE4A6A;"></div><div class="bar-dot" style="left:57%;"></div></div></div>
+      </div>
+      <div class="axis-item">
+        <div class="axis-labels"><span class="lbl lose">Court terme</span><span class="lbl win">Long terme</span></div>
+        <div class="bar-wrap"><div class="bar-pct-zone"><div class="bar-pct" style="left:65%;color:#3A9B8E;">65%</div></div><div class="bar-track" style="background:#D8F0EC;"><div class="bar-fill" style="width:65%;background:#3A9B8E;"></div><div class="bar-dot" style="left:65%;"></div></div></div>
+      </div>
+      <div class="axes-note">
+        <div class="axes-note-dot"></div>
+        <div class="axes-note-text">Positions concentrées entre 57 et 65% — profil cohérent et stable. <strong>Long terme (65%)</strong> est votre positionnement le plus assumé.</div>
+      </div>
+    </div>
+
+    <!-- GFR — TRIANGLE : guide en haut centré, frein + repère en bas -->
+    <div class="gfr-wrap">
+      <!-- Guide = dominant, pleine largeur -->
+      <div class="gfr-top">
+        <div class="gfr-top-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L15 8.5L22 9.5L17 14.5L18.5 21.5L12 18L5.5 21.5L7 14.5L2 9.5L9 8.5L12 2Z" stroke="#C4704F" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="gfr-top-label">Ce qui vous guide</div>
+        <div class="gfr-top-title">Construire sans sacrifier</div>
+        <div class="gfr-top-text">Créer une activité qui vous ressemble, tout en protégeant votre équilibre familial et votre sécurité. C'est le fil directeur de toutes vos décisions.</div>
+        <div class="gfr-top-bar"></div>
+      </div>
+      <!-- Frein + Repère = secondaires côte à côte -->
+      <div class="gfr-bottom">
+        <div class="gfr-sub">
+          <div class="gfr-sub-icon" style="background:#F5F0EE;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#8A7A75" stroke-width="1.5"/><line x1="12" y1="7.5" x2="12" y2="13" stroke="#8A7A75" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1.2" fill="#8A7A75"/></svg>
+          </div>
+          <div class="gfr-sub-label" style="color:#8A7A75;">Ce qui vous freine</div>
+          <div class="gfr-sub-title">Le manque de clarté</div>
+          <div class="gfr-sub-text">La peur d'avancer sans cadre ou de s'engager dans une direction trop contraignante.</div>
+          <div class="gfr-sub-bar" style="background:#C4A090;"></div>
+        </div>
+        <div class="gfr-sub" style="background:#FDFAF8;">
+          <div class="gfr-sub-icon" style="background:#EEECEA;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="#1C1C1C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="gfr-sub-label" style="color:#4A4A4A;">Votre repère</div>
+          <div class="gfr-sub-title">Famille & liberté de choisir</div>
+          <div class="gfr-sub-text">Préserver votre famille, votre équilibre et votre capacité à décider de votre trajectoire.</div>
+          <div class="gfr-sub-bar" style="background:#1C1C1C;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S4 — CONTRADICTIONS ══ -->
+  <div class="section">
+    <div class="section-meta">4 · Vos contradictions</div>
+
+    <div class="quote-bloc">
+      <div class="quote-ghost">"</div>
+      <div class="quote-intro">La contradiction centrale que vous formulez très bien</div>
+      <div class="quote-text">« Je veux changer… mais je ne veux pas casser ce qui fonctionne déjà »</div>
+      <div class="quote-sub">Face à l'incertitude, vous ne foncez pas. Vous cherchez d'abord à sécuriser, clarifier et cadrer. C'est une force — mais cela peut aussi ralentir l'action.</div>
+    </div>
+
+    <div class="section-meta" style="margin-top:0.25rem;">3 contradictions à résoudre</div>
+    <div class="contradictions-list">
+
+      <!-- FORTE -->
+      <div class="cc forte">
+        <div class="cc-header">
+          <div class="cc-num">CONTRADICTION 01</div>
+          <div class="cc-level-wrap">
+            <div class="cc-dots"><div class="cc-dot on"></div><div class="cc-dot on"></div><div class="cc-dot on"></div></div>
+            <div class="cc-level-label">Forte</div>
+          </div>
+        </div>
+        <div class="cc-arena">
+          <div class="cc-left">
+            <div class="cc-left-tag">Ce qui vous retient</div>
+            <div class="cc-left-name">Besoin de sécurisation avant toute décision</div>
+          </div>
+          <div class="cc-impact">
+            <svg width="88" height="118" viewBox="0 0 88 118" fill="none">
+              <line x1="0" y1="59" x2="26" y2="59" stroke="white" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+              <polygon points="20,51 32,59 20,67" fill="white" fill-opacity="0.7"/>
+              <line x1="88" y1="59" x2="62" y2="59" stroke="white" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+              <polygon points="68,51 56,59 68,67" fill="white" fill-opacity="0.7"/>
+              <polygon points="50,18 36,56 46,56 38,100 58,54 46,54" fill="white" fill-opacity="0.95"/>
+              <circle cx="44" cy="59" r="22" fill="white" fill-opacity="0.06"/>
+              <circle cx="44" cy="59" r="14" fill="white" fill-opacity="0.06"/>
+              <line x1="44" y1="14" x2="44" y2="8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+              <line x1="44" y1="104" x2="44" y2="110" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+              <line x1="18" y1="30" x2="13" y2="25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4"/>
+              <line x1="70" y1="30" x2="75" y2="25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4"/>
+              <line x1="18" y1="88" x2="13" y2="93" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4"/>
+              <line x1="70" y1="88" x2="75" y2="93" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="cc-right">
+            <div class="cc-right-tag">Ce que vous voulez</div>
+            <div class="cc-right-name">Autonomie professionnelle choisie</div>
+          </div>
+        </div>
+        <div class="cc-footer">Le MasterPlan vous donnera un cadre <strong>solide et chiffré</strong> pour avancer sans exposer votre foyer.</div>
+      </div>
+
+      <!-- MODÉRÉE -->
+      <div class="cc moderee">
+        <div class="cc-header">
+          <div class="cc-num">CONTRADICTION 02</div>
+          <div class="cc-level-wrap">
+            <div class="cc-dots"><div class="cc-dot on"></div><div class="cc-dot on"></div><div class="cc-dot off"></div></div>
+            <div class="cc-level-label">Modérée</div>
+          </div>
+        </div>
+        <div class="cc-arena">
+          <div class="cc-left">
+            <div class="cc-left-tag">Ce qui vous retient</div>
+            <div class="cc-left-name">Protection de l'équilibre familial</div>
+          </div>
+          <div class="cc-impact">
+            <svg width="88" height="118" viewBox="0 0 88 118" fill="none">
+              <line x1="0" y1="59" x2="28" y2="59" stroke="white" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+              <polygon points="22,53 32,59 22,65" fill="white" fill-opacity="0.6"/>
+              <line x1="88" y1="59" x2="60" y2="59" stroke="white" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+              <polygon points="66,53 56,59 66,65" fill="white" fill-opacity="0.6"/>
+              <polygon points="51,26 38,58 47,58 40,92 57,58 47,58" fill="white" fill-opacity="0.85"/>
+              <circle cx="44" cy="59" r="16" fill="white" fill-opacity="0.05"/>
+              <line x1="44" y1="18" x2="44" y2="12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.4"/>
+              <line x1="44" y1="100" x2="44" y2="106" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="cc-right">
+            <div class="cc-right-tag">Ce que vous voulez</div>
+            <div class="cc-right-name">Changement professionnel réel</div>
+          </div>
+        </div>
+        <div class="cc-footer">La clé : une <strong>transition séquencée</strong> — sécuriser le foyer en premier, tester l'activité en parallèle, basculer quand le substitut est prouvé.</div>
+      </div>
+
+      <!-- FAIBLE -->
+      <div class="cc faible">
+        <div class="cc-header">
+          <div class="cc-num">CONTRADICTION 03</div>
+          <div class="cc-level-wrap">
+            <div class="cc-dots"><div class="cc-dot on"></div><div class="cc-dot off"></div><div class="cc-dot off"></div></div>
+            <div class="cc-level-label">Faible</div>
+          </div>
+        </div>
+        <div class="cc-arena">
+          <div class="cc-left">
+            <div class="cc-left-tag">Ce qui vous retient</div>
+            <div class="cc-left-name">Dépendance au revenu salarié</div>
+          </div>
+          <div class="cc-impact">
+            <svg width="88" height="118" viewBox="0 0 88 118" fill="none">
+              <line x1="0" y1="59" x2="30" y2="59" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+              <polygon points="25,54 33,59 25,64" fill="white" fill-opacity="0.5"/>
+              <line x1="88" y1="59" x2="58" y2="59" stroke="white" stroke-width="2" stroke-linecap="round" stroke-opacity="0.5"/>
+              <polygon points="63,54 55,59 63,64" fill="white" fill-opacity="0.5"/>
+              <polygon points="50,34 39,60 47,60 41,84 55,60 47,60" fill="white" fill-opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="cc-right" style="background:#E8C0A8;">
+            <div class="cc-right-tag">Ce que vous voulez</div>
+            <div class="cc-right-name">Liberté — temps & choix</div>
+          </div>
+        </div>
+        <div class="cc-footer">Le salariat finance tout — <strong>diversifier les sources de revenus</strong> est la condition nécessaire avant toute liberté de temps réelle.</div>
+      </div>
+
+    </div>
+  </div>
+
+
